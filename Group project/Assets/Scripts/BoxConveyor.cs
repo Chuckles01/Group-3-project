@@ -16,6 +16,13 @@ public class BoxConveyor : MonoBehaviour
         targetPosition = startPosition;
     }
 
+    public bool moveOnStart = true;   // slide the first crate in automatically when the game starts
+
+    private void Start()
+    {
+        if (moveOnStart) StartMoving();
+    }
+
     private void Update()
     {
         if (isMoving)

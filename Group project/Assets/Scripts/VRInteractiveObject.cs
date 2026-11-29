@@ -54,7 +54,7 @@ public class VRInteractiveObject : MonoBehaviour
 
     public void OnGazeEnter()
     {
-        transform.localScale = originalScale * 1.1f;
+        transform.localScale = originalScale * 1.3f;
     }
 
     public void OnGazeExit()
