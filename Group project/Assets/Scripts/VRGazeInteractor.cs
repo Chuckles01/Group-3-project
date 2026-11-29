@@ -21,7 +21,7 @@ public class VRGazeInteractor : MonoBehaviour
         if (Physics.Raycast(ray, out hit, interactionDistance))
         {
             newObject =
-                hit.collider.GetComponent<VRInteractiveObject>();
+                hit.collider.GetComponentInParent<VRInteractiveObject>();
         }
 
         if (newObject != currentObject)
@@ -39,7 +39,12 @@ public class VRGazeInteractor : MonoBehaviour
             }
         }
 
-        if (currentObject != null && Api.IsTriggerPressed)
+        bool triggered = Api.IsTriggerPressed;
+#if UNITY_EDITOR
+        triggered |= Input.GetMouseButtonDown(0);   // editor-only: left click acts as the Cardboard button
+#endif
+
+        if (currentObject != null && triggered)
         {
             currentObject.OnSelected();
         }

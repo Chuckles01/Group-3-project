@@ -6,8 +6,15 @@ public class BoxConveyor : MonoBehaviour
     public float distanceZ = 1.0f;
     public float speed = 2.0f;
 
+    private Vector3 startPosition;
     private Vector3 targetPosition;
     private bool isMoving = false;
+
+    private void Awake()
+    {
+        startPosition = transform.position;   // where the crate begins
+        targetPosition = startPosition;
+    }
 
     private void Update()
     {
@@ -26,7 +33,8 @@ public class BoxConveyor : MonoBehaviour
             isMoving = false;
         }
     }
-        public void StartMoving()
+
+    public void StartMoving()
     {
         // Prevent spamming the button while it's already sliding
         if (!isMoving)
@@ -36,4 +44,11 @@ public class BoxConveyor : MonoBehaviour
         }
     }
 
+    /// <summary>Snap the crate back to where it started.</summary>
+    public void ResetToStart()
+    {
+        isMoving = false;
+        transform.position = startPosition;
+        targetPosition = startPosition;
+    }
 }
